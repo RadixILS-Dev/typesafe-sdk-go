@@ -233,6 +233,6 @@ CI (`.github/workflows/ci.yml`) runs all of the above on Go 1.26 and the latest
 stable release, checks that `go.mod` is tidy, and rejects a release tag whose
 name does not match the `Version` constant. See
 [`CONTRIBUTING.md`](CONTRIBUTING.md) for the release checklist,
-[`CHANGELOG.md`](CHANGELOG.md) for released changes, and
+[GitHub releases](https://github.com/RadixILS-Dev/typesafe-sdk-go/releases) for released changes, and
 [`SECURITY.md`](SECURITY.md) for reporting issues and credential guidance.
 

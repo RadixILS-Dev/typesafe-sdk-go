@@ -31,7 +31,9 @@ with `TYPESAFE_API_KEY` set.
   working, and keep credentials, query strings, and bodies out of error text.
 - Retry only idempotent-by-construction requests; `SystemOne` replays the exact
   encoded body, so new endpoints must tolerate replay before opting in.
-- Update `CHANGELOG.md` in the same pull request as a user-visible change.
+- Describe user-visible changes in the pull request description; release notes
+  on the [GitHub releases page](https://github.com/RadixILS-Dev/typesafe-sdk-go/releases)
+  are written from them.
 
 ## Examples
 
@@ -43,7 +45,7 @@ network calls.
 
 ## Releasing
 
-1. Update `Version` in `config.go` and add a `CHANGELOG.md` section for it.
+1. Update `Version` in `config.go`.
 2. Run the full development checks above.
 3. Tag and push the release:
 
@@ -58,5 +60,5 @@ network calls.
 4. Confirm it resolves as a dependency:
 
    ```sh
-   go get github.com/RadixILS-Dev/typesafe-sdk-go@v0.1.0
+   go get "github.com/RadixILS-Dev/typesafe-sdk-go@v$VERSION"
    ```

@@ -12,7 +12,7 @@ import (
 const (
 	DefaultBaseURL = "https://api.typesafe.ai"
 	DefaultModel   = "jev-latest"
-	Version        = "0.1.0"
+	Version        = "0.1.1"
 )
 
 type clientConfig struct {
