@@ -42,23 +42,3 @@ usage pattern, states in a comment whether it needs an API key, and is listed in
 the README. Put logic that can be tested offline (candidate finders, output
 formatting) in functions and cover it with a `main_test.go` that makes no
 network calls.
-
-## Releasing
-
-1. Update `Version` in `config.go`.
-2. Run the full development checks above.
-3. Tag and push the release:
-
-   ```sh
-   VERSION="$(sed -n 's/^[[:space:]]*Version[[:space:]]*=[[:space:]]*"\(.*\)".*/\1/p' config.go | head -1)"
-   git tag -a "v$VERSION" -m "v$VERSION"
-   git push origin main --follow-tags
-   ```
-
-   CI rejects a tag whose name does not match `Version`, so the User-Agent and
-   the published module version cannot drift apart.
-4. Confirm it resolves as a dependency:
-
-   ```sh
-   go get "github.com/RadixILS-Dev/typesafe-sdk-go@v$VERSION"
-   ```
