@@ -82,6 +82,20 @@ func TestPickRejectsReservedCandidate(t *testing.T) {
 	}
 }
 
+func TestHelpersRejectInvalidUTF8Labels(t *testing.T) {
+	client := newTestClient(t, func(w http.ResponseWriter, r *http.Request) { t.Error("invalid label reached network") })
+	labels := []string{"Soci\xe9t\xe9 Alpha"} // Windows-1252
+	for name, call := range map[string]func(context.Context, any, any, []string) (ChoiceAnswer, error){
+		"Pick": client.Pick, "Classify": client.Classify,
+	} {
+		_, err := call(context.Background(), "text", "Which cedant?", labels)
+		var invalid *ResponseError
+		if err == nil || errors.As(err, &invalid) {
+			t.Errorf("%s: expected a local error, got %v", name, err)
+		}
+	}
+}
+
 func TestEmptyCandidates(t *testing.T) {
 	client := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
